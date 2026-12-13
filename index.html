@@ -12,17 +12,17 @@
 body{font-family:Arial,"Noto Sans KR",sans-serif;color:#263445;background:#fff}
 button,input,textarea,select{font-family:inherit}
 button{cursor:pointer;border:none}
-a{text-decoration:none;color:inherit}
+a{text-decoration:none;color:inherit;cursor:pointer}
 header{min-height:75px;padding:0 7%;display:flex;align-items:center;justify-content:space-between;background:white;position:sticky;top:0;z-index:1000;box-shadow:0 2px 10px rgba(0,0,0,.05)}
 .logo{font-size:24px;font-weight:bold;color:#2678c9;cursor:pointer}
 nav{display:flex;gap:22px;align-items:center}
-nav a{font-size:14px;cursor:pointer;white-space:nowrap}
+nav a{font-size:14px;white-space:nowrap}
 nav a:hover{color:#2678c9}
 .header-buttons{display:flex;gap:10px}
 .btn{padding:11px 20px;border-radius:7px;font-size:14px}
 .btn-outline{background:white;border:1px solid #2678c9;color:#2678c9}
 .btn-blue{background:#2678c9;color:white}
-.btn-blue:hover{background:#155fa8}
+.btn-blue:hover,.full-btn:hover{background:#155fa8}
 .page{display:none}
 .page.active{display:block}
 .hero{min-height:480px;background:linear-gradient(rgba(0,35,75,.35),rgba(0,35,75,.45)),url("https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&w=1800&q=85");background-size:cover;background-position:center;display:flex;align-items:center;justify-content:center;text-align:center;color:white;padding:50px 20px}
@@ -75,12 +75,12 @@ footer{padding:35px;text-align:center;background:#263445;color:white;font-size:1
 .giscus-container{margin-top:25px;padding:25px;border:1px solid #e5ebf1;border-radius:12px}
 
 /* 여행지 상세 페이지 */
-.destination-detail{padding-top:35px;padding-bottom:70px}
+.destination-detail{padding-top:20px;padding-bottom:60px}
 .destination-hero{width:100%;height:390px;object-fit:cover;border-radius:15px;display:block}
 .destination-heading{padding:28px 0 20px}
 .destination-heading h1{font-size:34px;margin-bottom:8px}
 .destination-country{color:#8995a2;margin-bottom:15px}
-.destination-intro{font-size:16px;line-height:1.9;color:#536273}
+.destination-intro{font-size:16px;line-height:1.9;color:#536273;max-width:950px}
 .detail-columns{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(290px,.8fr);gap:28px;align-items:start;margin-top:32px}
 .detail-section{margin-bottom:35px}
 .detail-section h2{font-size:23px;margin-bottom:17px}
@@ -89,11 +89,11 @@ footer{padding:35px;text-align:center;background:#263445;color:white;font-size:1
 .attraction-card{display:grid;grid-template-columns:220px 1fr;gap:18px;border:1px solid #e5ebf1;border-radius:12px;overflow:hidden;background:#fff}
 .attraction-card img{width:100%;height:165px;object-fit:cover}
 .attraction-card div{padding:16px 16px 16px 0}
-.attraction-card h3{margin:3px 0 9px;font-size:18px}
+.attraction-card h3{margin:5px 0 9px;font-size:18px}
 .attraction-card p{font-size:14px;line-height:1.7;color:#6d7a88}
 .booking-card{position:sticky;top:95px;border:1px solid #dfe8f1;border-radius:14px;padding:23px;background:#f8fbff;box-shadow:0 5px 18px rgba(20,60,100,.06)}
 .booking-card h2{font-size:22px;margin-bottom:8px}
-.booking-card .booking-caption{font-size:13px;color:#7b8794;line-height:1.6;margin-bottom:20px}
+.booking-caption{font-size:13px;color:#7b8794;line-height:1.6;margin-bottom:20px}
 .booking-card .form-group{margin-bottom:14px}
 .booking-card label{font-size:13px}
 .booking-card input,.booking-card select{width:100%;padding:12px;border:1px solid #dce3ea;border-radius:7px;background:white;font-size:14px}
@@ -113,11 +113,8 @@ footer{padding:35px;text-align:center;background:#263445;color:white;font-size:1
 .card-grid{grid-template-columns:repeat(2,1fr)}
 .map-layout{grid-template-columns:1fr}
 nav{gap:10px}
-}
-@media(max-width:850px){
 .detail-columns{grid-template-columns:1fr}
 .booking-card{position:static}
-.destination-hero{height:280px}
 }
 @media(max-width:600px){
 header{padding:15px 5%;flex-wrap:wrap;gap:15px}
@@ -169,40 +166,7 @@ nav{order:3;width:100%;overflow-x:auto;padding:8px 0}
     <section class="section container">
         <h2 class="section-title">인기 여행지</h2>
         <p class="section-desc">많은 사람들이 찾는 특별한 여행지를 만나보세요.</p>
-        <div class="card-grid">
-            <article class="travel-card">
-                <img src="https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?w=700" alt="도쿄">
-                <div class="travel-card-content">
-                    <h3>일본 도쿄</h3>
-                    <p>전통과 현대가 공존하는 매력적인 도시</p>
-                    <button class="btn btn-blue" onclick="openDestination('도쿄')">자세히 보기</button>
-                </div>
-            </article>
-            <article class="travel-card">
-                <img src="https://images.unsplash.com/photo-1530789253388-582c481c54b0?w=700" alt="파리">
-                <div class="travel-card-content">
-                    <h3>프랑스 파리</h3>
-                    <p>낭만적인 거리와 아름다운 건축물</p>
-                    <button class="btn btn-blue" onclick="openDestination('파리')">자세히 보기</button>
-                </div>
-            </article>
-            <article class="travel-card">
-                <img src="https://images.unsplash.com/photo-1533105079780-92b9be482077?w=700" alt="그리스">
-                <div class="travel-card-content">
-                    <h3>그리스 산토리니</h3>
-                    <p>푸른 바다와 하얀 건물이 어우러진 섬</p>
-                    <button class="btn btn-blue" onclick="openDestination('산토리니')">자세히 보기</button>
-                </div>
-            </article>
-            <article class="travel-card">
-                <img src="https://images.unsplash.com/photo-1519501025264-65ba15a82390?w=700" alt="뉴욕">
-                <div class="travel-card-content">
-                    <h3>미국 뉴욕</h3>
-                    <p>다양한 문화와 활기가 넘치는 도시</p>
-                    <button class="btn btn-blue" onclick="openDestination('뉴욕')">자세히 보기</button>
-                </div>
-            </article>
-        </div>
+        <div class="card-grid" id="homeDestinationCards"></div>
     </section>
 
     <section class="section container">
@@ -239,12 +203,12 @@ nav{order:3;width:100%;overflow-x:auto;padding:8px 0}
     <div class="form-wrap">
         <h2>회원가입</h2>
         <form onsubmit="signup(event)">
-            <div class="form-group"><label>이름</label><input id="signupName" required placeholder="이름을 입력하세요"></div>
-            <div class="form-group"><label>이메일</label><input id="signupEmail" type="email" required placeholder="이메일을 입력하세요"></div>
+            <div class="form-group"><label>이름</label><input id="signupName" required maxlength="30" placeholder="이름을 입력하세요"></div>
+            <div class="form-group"><label>이메일</label><input id="signupEmail" type="email" required maxlength="100" placeholder="이메일을 입력하세요"></div>
             <div class="form-group"><label>비밀번호</label><input id="signupPassword" type="password" required minlength="4" placeholder="비밀번호를 입력하세요"></div>
             <button class="full-btn" type="submit">회원가입하기</button>
         </form>
-        <p class="text-center muted" style="margin-top:20px">이미 계정이 있으신가요? <a onclick="showPage('login')" style="color:#2678c9;cursor:pointer">로그인</a></p>
+        <p class="text-center muted" style="margin-top:20px">이미 계정이 있으신가요? <a onclick="showPage('login')" style="color:#2678c9">로그인</a></p>
     </div>
 </section>
 
@@ -256,7 +220,7 @@ nav{order:3;width:100%;overflow-x:auto;padding:8px 0}
             <div class="form-group"><label>비밀번호</label><input id="loginPassword" type="password" required placeholder="비밀번호를 입력하세요"></div>
             <button class="full-btn" type="submit">로그인</button>
         </form>
-        <p class="text-center muted" style="margin-top:20px">계정이 없으신가요? <a onclick="showPage('signup')" style="color:#2678c9;cursor:pointer">회원가입</a></p>
+        <p class="text-center muted" style="margin-top:20px">계정이 없으신가요? <a onclick="showPage('signup')" style="color:#2678c9">회원가입</a></p>
     </div>
 </section>
 
@@ -279,6 +243,7 @@ nav{order:3;width:100%;overflow-x:auto;padding:8px 0}
         <h2 class="section-title">여행 후기</h2>
         <p class="section-desc">다른 여행자들의 경험을 확인하고 나의 여행도 공유해 보세요.</p>
         <button class="btn btn-blue" onclick="openReviewForm()">+ 후기 작성하기</button>
+
         <div id="reviewFormArea" style="display:none;margin-top:25px">
             <div class="form-wrap" style="margin:0;max-width:100%">
                 <h3 id="reviewFormTitle" style="margin-bottom:20px">여행 후기 작성</h3>
@@ -316,6 +281,7 @@ nav{order:3;width:100%;overflow-x:auto;padding:8px 0}
                 </form>
             </div>
         </div>
+
         <div style="margin-top:35px">
             <h3 style="margin-bottom:20px">전체 여행 후기</h3>
             <div id="reviewList"></div>
@@ -336,14 +302,14 @@ nav{order:3;width:100%;overflow-x:auto;padding:8px 0}
             <script src="https://giscus.app/client.js"
                 data-repo="junghun0615/TRAVEL-JOURNAL"
                 data-repo-id="여기에_REPO_ID"
-                data-category="Announcements"
+                data-category="General"
                 data-category-id="여기에_CATEGORY_ID"
                 data-mapping="pathname"
                 data-strict="0"
                 data-reactions-enabled="1"
                 data-emit-metadata="0"
                 data-input-position="top"
-                data-theme="light"
+                data-theme="preferred_color_scheme"
                 data-lang="ko"
                 crossorigin="anonymous"
                 async>
@@ -364,24 +330,96 @@ nav{order:3;width:100%;overflow-x:auto;padding:8px 0}
 
 <script>
 // ==============================
-// 페이지 이동
+// 여행지 데이터
 // ==============================
 
-function showPage(id) {
-    document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
-    const page = document.getElementById(id);
-    if (page) page.classList.add("active");
-    window.scrollTo(0, 0);
+const places = [
+{
+    name:"도쿄",
+    country:"일본",
+    description:"도쿄는 일본의 수도이자 전통문화와 현대적인 도시 풍경이 조화를 이루는 대표적인 여행지입니다. 아사쿠사와 같은 전통적인 거리에서는 오래된 사찰과 일본 문화를 경험할 수 있고, 시부야와 신주쿠에서는 화려한 쇼핑 거리와 대도시의 활기를 느낄 수 있습니다. 지역마다 분위기가 달라 다양한 취향의 여행을 즐길 수 있으며, 스시와 라멘, 덮밥 등 일본 음식도 빼놓을 수 없는 즐거움입니다.",
+    image:"https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?w=1400",
+    lat:35.6762,lng:139.6503,
+    attractions:[
+        {name:"센소지",image:"https://images.unsplash.com/photo-1583407770975-4d5d5c5d6f4b?w=900",description:"도쿄 아사쿠사에 위치한 유서 깊은 불교 사찰입니다. 붉은색 가미나리몬과 나카미세 상점가가 유명하며, 전통 기념품과 일본 간식을 구경하며 일본의 옛 분위기를 느낄 수 있습니다."},
+        {name:"시부야 스카이",image:"https://images.unsplash.com/photo-1542051841857-5f90071e7989?w=900",description:"시부야 스크램블 스퀘어에 있는 전망 시설입니다. 높은 곳에서 도쿄의 도심 풍경을 넓게 감상할 수 있으며, 날씨가 좋은 날에는 멀리 후지산 방향까지 바라볼 수 있습니다. 방문 전 온라인 예약과 운영 여부를 확인하는 것이 좋습니다."},
+        {name:"도쿄 스카이트리",image:"https://images.unsplash.com/photo-1536098561742-ca998e48cbcc?w=900",description:"도쿄 스미다구에 위치한 방송탑이자 대표적인 랜드마크입니다. 전망대에서는 도쿄 시내를 높은 곳에서 조망할 수 있고, 주변에는 쇼핑과 식사를 즐길 수 있는 상업시설도 마련되어 있습니다."}
+    ]
+},
+{
+    name:"파리",
+    country:"프랑스",
+    description:"파리는 프랑스의 수도로 예술과 역사, 건축, 패션이 어우러진 도시입니다. 센강을 따라 이어지는 산책로와 아름다운 다리, 고풍스러운 건축물이 도시 특유의 분위기를 만들어 냅니다. 미술관과 박물관을 방문하거나 노천카페에서 여유를 즐길 수 있으며, 프랑스 요리와 디저트를 경험하기에도 좋은 여행지입니다.",
+    image:"https://images.unsplash.com/photo-1499856871958-5b9627545d1a?w=1400",
+    lat:48.8566,lng:2.3522,
+    attractions:[
+        {name:"에펠탑",image:"https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=900",description:"파리를 상징하는 대표적인 철탑으로 센강 주변에 자리하고 있습니다. 전망대에 올라 파리 시내를 감상할 수 있으며, 밤에는 조명이 켜져 낮과는 다른 아름다운 풍경을 보여줍니다."},
+        {name:"루브르 박물관",image:"https://images.unsplash.com/photo-1499856871958-5b9627545d1a?w=900",description:"세계적으로 유명한 미술관이자 역사적인 궁전입니다. 모나리자와 밀로의 비너스 등 다양한 예술 작품을 소장하고 있습니다. 규모가 크기 때문에 관람하고 싶은 작품을 미리 정해두면 좋습니다."},
+        {name:"몽마르트르",image:"https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=900",description:"파리 북쪽 언덕에 자리한 예술적인 지역입니다. 사크레쾨르 대성당과 화가들이 모이는 테르트르 광장, 아기자기한 골목길을 둘러볼 수 있으며 언덕 위에서는 파리 시내를 내려다볼 수 있습니다."}
+    ]
+},
+{
+    name:"산토리니",
+    country:"그리스",
+    description:"산토리니는 그리스 에게해 남부에 위치한 화산섬으로, 푸른 바다와 하얀 건물, 파란색 돔 지붕이 어우러진 풍경으로 유명합니다. 절벽을 따라 형성된 마을에서는 바다를 바라보며 산책하거나 카페에서 여유로운 시간을 보낼 수 있습니다. 특히 이아 마을의 일몰 풍경이 잘 알려져 있으며, 해변과 고대 유적을 함께 둘러보는 여행도 추천합니다.",
+    image:"https://images.unsplash.com/photo-1533105079780-92b9be482077?w=1400",
+    lat:36.3932,lng:25.4615,
+    attractions:[
+        {name:"이아 마을",image:"https://images.unsplash.com/photo-1613395877344-13d4a8e0d49e?w=900",description:"산토리니 북쪽 끝에 자리한 마을로 하얀 건물과 푸른 바다가 어우러진 풍경이 유명합니다. 해 질 무렵에는 아름다운 노을을 감상하려는 사람들이 모이며, 골목을 따라 상점과 카페도 둘러볼 수 있습니다."},
+        {name:"피라 마을",image:"https://images.unsplash.com/photo-1603565816030-6b389eeb23cb?w=900",description:"산토리니의 중심 마을로 상점과 레스토랑, 카페, 박물관 등이 모여 있습니다. 칼데라 절벽을 따라 펼쳐지는 바다 전망이 인상적이며 다른 마을로 이동하기에도 편리한 거점입니다."},
+        {name:"아크로티리 유적지",image:"https://images.unsplash.com/photo-1603565816030-6b389eeb23cb?w=900",description:"화산재 아래 보존된 고대 미노스 문명 시대의 정착지 유적입니다. 건물의 흔적과 생활 공간을 살펴볼 수 있어 산토리니의 자연 풍경뿐 아니라 섬의 역사도 함께 알아볼 수 있습니다."}
+    ]
+},
+{
+    name:"뉴욕",
+    country:"미국",
+    description:"뉴욕은 미국 동부에 위치한 세계적인 대도시로 다양한 문화와 예술, 쇼핑, 음식이 공존하는 여행지입니다. 맨해튼의 높은 빌딩과 화려한 거리, 브로드웨이 공연, 세계적인 미술관 등 즐길 거리가 풍부합니다. 센트럴 파크에서 휴식을 취하거나 여러 지역을 걸으며 각기 다른 분위기를 경험할 수 있습니다.",
+    image:"https://images.unsplash.com/photo-1519501025264-65ba15a82390?w=1400",
+    lat:40.7128,lng:-74.006,
+    attractions:[
+        {name:"센트럴 파크",image:"https://images.unsplash.com/photo-1534430480872-3498386e7856?w=900",description:"맨해튼 중심부에 자리한 넓은 도심 공원입니다. 산책과 자전거 타기, 피크닉을 즐길 수 있으며 계절마다 달라지는 풍경도 매력적입니다. 바쁜 도시 속에서 여유를 느끼기 좋은 장소입니다."},
+        {name:"자유의 여신상",image:"https://images.unsplash.com/photo-1500375592092-40eb2168fd21?w=900",description:"뉴욕 항구의 리버티섬에 위치한 미국의 상징적인 조형물입니다. 페리를 이용해 섬을 방문할 수 있으며, 이동하는 동안 뉴욕 항구와 맨해튼 스카이라인을 감상할 수 있습니다."},
+        {name:"타임스 스퀘어",image:"https://images.unsplash.com/photo-1538970272646-f61f30a2f9a0?w=900",description:"브로드웨이 극장가와 화려한 전광판으로 유명한 뉴욕의 대표적인 번화가입니다. 주변에 상점과 레스토랑, 공연장이 모여 있어 뉴욕 특유의 활기찬 분위기를 경험할 수 있습니다."}
+    ]
+}
+];
 
-    if (id === "home") {
-        setTimeout(() => {
-            if (map) map.invalidateSize();
-        }, 100);
+// ==============================
+// 공통 기능
+// ==============================
+
+function escapeHTML(value){
+    return String(value ?? "").replace(/[&<>"']/g,char=>({
+        "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+    })[char]);
+}
+
+function localToday(){
+    const d=new Date();
+    const offset=d.getTimezoneOffset();
+    return new Date(d.getTime()-offset*60000).toISOString().slice(0,10);
+}
+
+function safeRead(key,fallback=[]){
+    try{
+        const value=JSON.parse(localStorage.getItem(key));
+        return value ?? fallback;
+    }catch(error){
+        return fallback;
     }
+}
 
-    if (id === "reviews") renderReviews();
+function showPage(id){
+    document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+    const page=document.getElementById(id);
+    if(page) page.classList.add("active");
+    window.scrollTo(0,0);
 
-    if (id === "mypage") {
+    if(id==="home" && map){
+        setTimeout(()=>map.invalidateSize(),100);
+    }
+    if(id==="reviews") renderReviews();
+    if(id==="mypage"){
         renderMyReviews();
         renderMyBookings();
     }
@@ -391,98 +429,88 @@ function showPage(id) {
 // 회원 관리
 // ==============================
 
-function getUsers() {
-    try {
-        const users = JSON.parse(localStorage.getItem("travelUsers") || "[]");
-        return Array.isArray(users) ? users : [];
-    } catch (error) {
-        return [];
-    }
+function getUsers(){
+    return safeRead("travelUsers",[]);
 }
 
-function getCurrentUser() {
-    try {
-        return JSON.parse(localStorage.getItem("currentUser") || "null");
-    } catch (error) {
-        return null;
-    }
+function getCurrentUser(){
+    return safeRead("currentUser",null);
 }
 
-function signup(event) {
+function signup(event){
     event.preventDefault();
 
-    const name = document.getElementById("signupName").value.trim();
-    const email = document.getElementById("signupEmail").value.trim().toLowerCase();
-    const password = document.getElementById("signupPassword").value;
+    const name=document.getElementById("signupName").value.trim();
+    const email=document.getElementById("signupEmail").value.trim().toLowerCase();
+    const password=document.getElementById("signupPassword").value;
 
-    if (password.length < 4) {
-        alert("비밀번호를 4자 이상 입력해 주세요.");
+    if(!name || password.length<4){
+        alert("이름과 4자 이상의 비밀번호를 입력해 주세요.");
         return;
     }
 
-    const users = getUsers();
-
-    if (users.some(u => u.email === email)) {
+    const users=getUsers();
+    if(users.some(u=>u.email===email)){
         alert("이미 가입된 이메일입니다.");
         return;
     }
 
-    users.push({name, email, password});
-    localStorage.setItem("travelUsers", JSON.stringify(users));
+    users.push({name,email,password});
+
+    try{
+        localStorage.setItem("travelUsers",JSON.stringify(users));
+    }catch(error){
+        alert("회원 정보를 저장하지 못했습니다.");
+        return;
+    }
 
     alert("회원가입이 완료되었습니다!");
     event.target.reset();
     showPage("login");
 }
 
-function login(event) {
+function login(event){
     event.preventDefault();
 
-    const email = document.getElementById("loginEmail").value.trim().toLowerCase();
-    const password = document.getElementById("loginPassword").value;
+    const email=document.getElementById("loginEmail").value.trim().toLowerCase();
+    const password=document.getElementById("loginPassword").value;
 
-    const user = getUsers().find(u =>
-        u.email === email && u.password === password
-    );
+    const user=getUsers().find(u=>u.email===email && u.password===password);
 
-    if (!user) {
+    if(!user){
         alert("이메일 또는 비밀번호가 올바르지 않습니다.");
         return;
     }
 
-    localStorage.setItem("currentUser", JSON.stringify({
-        name:user.name,
-        email:user.email
+    localStorage.setItem("currentUser",JSON.stringify({
+        name:user.name,email:user.email
     }));
 
-    alert(user.name + "님, 환영합니다!");
+    alert(user.name+"님, 환영합니다!");
     event.target.reset();
     updateHeader();
     showPage("mypage");
 }
 
-function logout() {
-    if (!confirm("로그아웃하시겠습니까?")) return;
-
+function logout(){
+    if(!confirm("로그아웃하시겠습니까?")) return;
     localStorage.removeItem("currentUser");
     updateHeader();
     showPage("home");
     alert("로그아웃되었습니다.");
 }
 
-function updateHeader() {
-    const user = getCurrentUser();
-    const buttons = document.getElementById("headerButtons");
+function updateHeader(){
+    const user=getCurrentUser();
+    const buttons=document.getElementById("headerButtons");
 
-    if (user) {
-        buttons.innerHTML = `
-            <button class="btn btn-outline" onclick="showPage('mypage')">
-                ${escapeHTML(user.name)}님
-            </button>
+    if(user){
+        buttons.innerHTML=`
+            <button class="btn btn-outline" onclick="showPage('mypage')">${escapeHTML(user.name)}님</button>
             <button class="btn btn-blue" onclick="logout()">로그아웃</button>
         `;
-    } else {
-        buttons.innerHTML = `
+    }else{
+        buttons.innerHTML=`
             <button class="btn btn-outline" onclick="showPage('login')">로그인</button>
             <button class="btn btn-blue" onclick="showPage('signup')">회원가입</button>
         `;
@@ -490,112 +518,101 @@ function updateHeader() {
 }
 
 // ==============================
-// 여행 후기 관리
+// 여행 후기
 // ==============================
 
-function getReviews() {
-    try {
-        const reviews = JSON.parse(localStorage.getItem("travelReviews") || "[]");
-        return Array.isArray(reviews) ? reviews : [];
-    } catch (error) {
-        return [];
-    }
+function getReviews(){
+    return safeRead("travelReviews",[]);
 }
 
-function saveReviews(data) {
-    localStorage.setItem("travelReviews", JSON.stringify(data));
+function saveReviews(data){
+    localStorage.setItem("travelReviews",JSON.stringify(data));
 }
 
-let editingReviewId = null;
+let editingReviewId=null;
 
-function openReviewForm(id = null) {
-    if (!getCurrentUser()) {
+function openReviewForm(id=null){
+    if(!getCurrentUser()){
         alert("후기를 작성하려면 로그인이 필요합니다.");
         showPage("login");
         return;
     }
 
-    editingReviewId = id;
-    const form = document.getElementById("reviewFormArea");
-    form.style.display = "block";
+    editingReviewId=id;
+    const area=document.getElementById("reviewFormArea");
+    area.style.display="block";
 
-    const userReview = getReviews().find(r => r.id === id);
+    const review=getReviews().find(r=>r.id===id);
+    document.getElementById("reviewFormTitle").textContent=id?"여행 후기 수정":"여행 후기 작성";
 
-    document.getElementById("reviewFormTitle").textContent =
-        id ? "여행 후기 수정" : "여행 후기 작성";
-
-    if (userReview) {
-        document.getElementById("reviewPlace").value = userReview.place;
-        document.getElementById("reviewTitle").value = userReview.title;
-        document.getElementById("reviewRating").value = userReview.rating;
-        document.getElementById("reviewContent").value = userReview.content;
-    } else {
+    if(review){
+        document.getElementById("reviewPlace").value=review.place;
+        document.getElementById("reviewTitle").value=review.title;
+        document.getElementById("reviewRating").value=review.rating;
+        document.getElementById("reviewContent").value=review.content;
+    }else{
         document.querySelector("#reviewFormArea form").reset();
     }
 
-    form.scrollIntoView({behavior:"smooth"});
+    area.scrollIntoView({behavior:"smooth"});
 }
 
-function closeReviewForm() {
-    document.getElementById("reviewFormArea").style.display = "none";
+function closeReviewForm(){
+    document.getElementById("reviewFormArea").style.display="none";
     document.querySelector("#reviewFormArea form").reset();
-    editingReviewId = null;
+    editingReviewId=null;
 }
 
-function saveReview(event) {
+function saveReview(event){
     event.preventDefault();
 
-    const user = getCurrentUser();
-
-    if (!user) {
+    const user=getCurrentUser();
+    if(!user){
         alert("로그인이 필요합니다.");
         return;
     }
 
-    const place = document.getElementById("reviewPlace").value.trim();
-    const title = document.getElementById("reviewTitle").value.trim();
-    const content = document.getElementById("reviewContent").value.trim();
-    const rating = Number(document.getElementById("reviewRating").value);
-    const file = document.getElementById("reviewImage").files[0];
+    const place=document.getElementById("reviewPlace").value.trim();
+    const title=document.getElementById("reviewTitle").value.trim();
+    const content=document.getElementById("reviewContent").value.trim();
+    const rating=Number(document.getElementById("reviewRating").value);
+    const file=document.getElementById("reviewImage").files[0];
 
-    if (!place || !title || !content) {
+    if(!place || !title || !content){
         alert("모든 내용을 입력해 주세요.");
         return;
     }
 
-    if (file && !file.type.startsWith("image/")) {
+    if(file && !file.type.startsWith("image/")){
         alert("이미지 파일만 첨부할 수 있습니다.");
         return;
     }
 
-    if (file && file.size > 3 * 1024 * 1024) {
+    if(file && file.size>3*1024*1024){
         alert("사진은 3MB 이하로 선택해 주세요.");
         return;
     }
 
-    const reviews = getReviews();
-    const existing = reviews.find(r => r.id === editingReviewId);
+    const reviews=getReviews();
+    const existing=reviews.find(r=>r.id===editingReviewId);
 
-    const finish = photo => {
-        const review = {
-            id:editingReviewId || Date.now().toString(),
+    function finish(photo){
+        const review={
+            id:editingReviewId || String(Date.now()),
             email:user.email,
             author:user.name,
-            place,
-            title,
-            content,
-            rating,
+            place,title,content,rating,
             photo:photo || (existing ? existing.photo : ""),
             date:existing ? existing.date : new Date().toISOString()
         };
 
-        const updated = editingReviewId
-            ? reviews.map(r => r.id === editingReviewId ? review : r)
-            : [review, ...reviews];
+        const updated=editingReviewId
+            ? reviews.map(r=>r.id===editingReviewId?review:r)
+            : [review,...reviews];
 
-        try {
+        try{
             saveReviews(updated);
-        } catch (error) {
+        }catch(error){
             alert("저장 공간이 부족합니다. 사진을 제외하고 다시 시도해 주세요.");
             return;
         }
@@ -603,65 +620,68 @@ function saveReview(event) {
         closeReviewForm();
         renderReviews();
         alert("여행 후기가 저장되었습니다!");
-    };
+    }
 
-    if (file) {
-        const reader = new FileReader();
-        reader.onload = () => finish(reader.result);
-        reader.onerror = () => alert("사진을 읽을 수 없습니다.");
+    if(file){
+        const reader=new FileReader();
+        reader.onload=()=>finish(reader.result);
+        reader.onerror=()=>alert("사진을 읽을 수 없습니다.");
         reader.readAsDataURL(file);
-    } else {
+    }else{
         finish(null);
     }
 }
 
-function renderReviews() {
-    const container = document.getElementById("reviewList");
-    if (!container) return;
+function renderReviews(){
+    const container=document.getElementById("reviewList");
+    if(!container) return;
 
-    const reviews = getReviews();
-    const user = getCurrentUser();
+    const reviews=getReviews();
+    const user=getCurrentUser();
 
-    if (reviews.length === 0) {
-        container.innerHTML = '<div class="empty-message">아직 작성된 후기가 없습니다.</div>';
+    if(!reviews.length){
+        container.innerHTML='<div class="empty-message">아직 작성된 후기가 없습니다.</div>';
         return;
     }
 
-    container.innerHTML = reviews.map(r => `
+    container.innerHTML=reviews.map(r=>{
+        const rating=Math.max(0,Math.min(5,Number(r.rating)||0));
+        const photo=r.photo && /^data:image\//.test(r.photo)
+            ? `<img class="review-image" src="${r.photo}" alt="여행 사진">`
+            : "";
+
+        return `
         <article class="review-item">
-            <div class="review-meta">
-                ${escapeHTML(r.author)} · ${new Date(r.date).toLocaleDateString("ko-KR")}
-            </div>
-            <div class="star-rating">${"★".repeat(r.rating)}${"☆".repeat(5-r.rating)}</div>
+            <div class="review-meta">${escapeHTML(r.author)} · ${new Date(r.date).toLocaleDateString("ko-KR")}</div>
+            <div class="star-rating">${"★".repeat(rating)}${"☆".repeat(5-rating)}</div>
             <h3>${escapeHTML(r.title)}</h3>
             <p class="muted">여행지: ${escapeHTML(r.place)}</p>
             <p style="margin-top:12px">${escapeHTML(r.content)}</p>
-            ${r.photo ? `<img class="review-image" src="${r.photo}" alt="여행 사진">` : ""}
-            ${user && user.email === r.email ? `
+            ${photo}
+            ${user && user.email===r.email?`
                 <div class="review-actions">
-                    <button onclick="openReviewForm('${r.id}')">수정</button>
-                    <button onclick="deleteReview('${r.id}')">삭제</button>
-                </div>
-            ` : ""}
-        </article>
-    `).join("");
+                    <button onclick="openReviewForm('${escapeHTML(r.id)}')">수정</button>
+                    <button onclick="deleteReview('${escapeHTML(r.id)}')">삭제</button>
+                </div>`:""}
+        </article>`;
+    }).join("");
 }
 
-function deleteReview(id) {
-    const user = getCurrentUser();
-    if (!user) return;
+function deleteReview(id){
+    const user=getCurrentUser();
+    if(!user) return;
 
-    const reviews = getReviews();
-    const target = reviews.find(r => r.id === id);
+    const reviews=getReviews();
+    const target=reviews.find(r=>r.id===id);
 
-    if (!target || target.email !== user.email) {
+    if(!target || target.email!==user.email){
         alert("삭제 권한이 없습니다.");
         return;
     }
 
-    if (!confirm("이 후기를 삭제하시겠습니까?")) return;
+    if(!confirm("이 후기를 삭제하시겠습니까?")) return;
 
-    saveReviews(reviews.filter(r => r.id !== id));
+    saveReviews(reviews.filter(r=>r.id!==id));
     renderReviews();
     renderMyReviews();
     alert("후기가 삭제되었습니다.");
@@ -671,190 +691,90 @@ function deleteReview(id) {
 // 마이페이지
 // ==============================
 
-function renderMyReviews() {
-    const user = getCurrentUser();
+function renderMyReviews(){
+    const user=getCurrentUser();
 
-    if (!user) {
+    if(!user){
         showPage("login");
         return;
     }
 
-    document.getElementById("profileName").textContent = user.name;
-    document.getElementById("profileEmail").textContent = user.email;
+    document.getElementById("profileName").textContent=user.name;
+    document.getElementById("profileEmail").textContent=user.email;
 
-    const container = document.getElementById("myReviews");
-    const reviews = getReviews().filter(r => r.email === user.email);
+    const container=document.getElementById("myReviews");
+    const reviews=getReviews().filter(r=>r.email===user.email);
 
-    if (reviews.length === 0) {
-        container.innerHTML = '<div class="empty-message">아직 작성한 여행 후기가 없습니다.</div>';
+    if(!reviews.length){
+        container.innerHTML='<div class="empty-message">아직 작성한 여행 후기가 없습니다.</div>';
         return;
     }
 
-    container.innerHTML = reviews.map(r => `
+    container.innerHTML=reviews.map(r=>`
         <div class="review-item">
             <h3>${escapeHTML(r.title)}</h3>
             <p class="muted">${escapeHTML(r.place)}</p>
             <p style="margin-top:10px">${escapeHTML(r.content)}</p>
             <div class="review-actions">
-                <button onclick="showPage('reviews');openReviewForm('${r.id}')">수정</button>
-                <button onclick="deleteReview('${r.id}')">삭제</button>
+                <button onclick="showPage('reviews');openReviewForm('${escapeHTML(r.id)}')">수정</button>
+                <button onclick="deleteReview('${escapeHTML(r.id)}')">삭제</button>
             </div>
         </div>
     `).join("");
 }
 
 // ==============================
-// 여행지 데이터
-// ==============================
-
-const places = [
-{
-    name:"도쿄",
-    country:"일본",
-    description:"도쿄는 일본의 전통문화와 현대적인 도시 풍경이 조화를 이루는 매력적인 여행지입니다. 오래된 사찰과 전통 거리부터 화려한 쇼핑몰과 네온사인으로 가득한 번화가까지 다양한 모습을 경험할 수 있습니다. 일본의 대표적인 음식과 문화를 즐기고 도시 곳곳의 독특한 분위기를 발견할 수 있어 처음 일본을 여행하는 사람들에게도 추천합니다.",
-    image:"https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?w=1400",
-    lat:35.6762,
-    lng:139.6503,
-    attractions:[
-        {
-            name:"센소지",
-            image:"https://images.unsplash.com/photo-1583407770975-4d5d5c5d6f4b?w=900",
-            description:"도쿄 아사쿠사에 위치한 역사 깊은 사찰입니다. 붉은색 가미나리몬과 나카미세 상점가를 둘러보며 일본 전통문화를 느낄 수 있습니다."
-        },
-        {
-            name:"시부야 스카이",
-            image:"https://images.unsplash.com/photo-1542051841857-5f90071e7989?w=900",
-            description:"도쿄의 현대적인 도시 풍경을 한눈에 감상할 수 있는 전망 명소입니다. 해 질 무렵과 야경을 감상하기 좋습니다."
-        },
-        {
-            name:"도쿄 스카이트리",
-            image:"https://images.unsplash.com/photo-1536098561742-ca998e48cbcc?w=900",
-            description:"도쿄를 대표하는 랜드마크로, 전망대에서 넓게 펼쳐진 도시 전경을 감상할 수 있습니다."
-        }
-    ]
-},
-{
-    name:"파리",
-    country:"프랑스",
-    description:"파리는 예술과 역사, 낭만적인 분위기가 어우러진 프랑스의 대표적인 도시입니다. 아름다운 건축물과 넓은 광장, 세련된 카페와 거리 풍경이 여행자들의 발길을 이끕니다. 센강을 따라 산책하거나 미술관을 방문하고 프랑스 특유의 음식과 문화를 즐기며 특별한 여행을 경험할 수 있습니다.",
-    image:"https://images.unsplash.com/photo-1499856871958-5b9627545d1a?w=1400",
-    lat:48.8566,
-    lng:2.3522,
-    attractions:[
-        {
-            name:"에펠탑",
-            image:"https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=900",
-            description:"파리의 상징적인 랜드마크입니다. 전망대에서 파리 시내를 감상할 수 있으며 밤에는 아름다운 조명으로 특별한 분위기를 연출합니다."
-        },
-        {
-            name:"루브르 박물관",
-            image:"https://images.unsplash.com/photo-1499856871958-5b9627545d1a?w=900",
-            description:"세계적으로 유명한 예술 작품과 역사 유물을 만날 수 있는 박물관입니다. 모나리자 등 다양한 작품을 감상할 수 있습니다."
-        },
-        {
-            name:"몽마르트르",
-            image:"https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=900",
-            description:"예술가들의 거리와 사크레쾨르 대성당으로 유명한 지역입니다. 언덕 위에서 파리의 전경과 예술적인 골목 분위기를 즐길 수 있습니다."
-        }
-    ]
-},
-{
-    name:"산토리니",
-    country:"그리스",
-    description:"산토리니는 푸른 에게해와 하얀 건물, 화산 지형이 어우러진 아름다운 그리스의 섬입니다. 절벽을 따라 자리한 마을과 파란색 돔 지붕의 건축물이 독특한 풍경을 만들어 냅니다. 아름다운 일몰과 해변, 현지 음식과 여유로운 분위기를 즐길 수 있어 휴양이나 로맨틱한 여행을 원하는 사람들에게 추천합니다.",
-    image:"https://images.unsplash.com/photo-1533105079780-92b9be482077?w=1400",
-    lat:36.3932,
-    lng:25.4615,
-    attractions:[
-        {
-            name:"이아 마을",
-            image:"https://images.unsplash.com/photo-1613395877344-13d4a8e0d49e?w=900",
-            description:"산토리니의 대표적인 관광지로, 하얀 건물과 푸른 바다가 어우러진 풍경이 유명합니다. 특히 일몰 시간에 아름다운 노을을 감상할 수 있습니다."
-        },
-        {
-            name:"피라 마을",
-            image:"https://images.unsplash.com/photo-1603565816030-6b389eeb23cb?w=900",
-            description:"산토리니의 중심 지역으로 다양한 상점과 카페, 박물관이 모여 있습니다. 칼데라 절벽을 따라 펼쳐지는 바다 전망도 매력적입니다."
-        },
-        {
-            name:"아크로티리 유적지",
-            image:"https://images.unsplash.com/photo-1603565816030-6b389eeb23cb?w=900",
-            description:"화산재 아래 보존된 고대 정착지로, 당시의 건축물과 생활 모습을 살펴볼 수 있는 역사적인 장소입니다."
-        }
-    ]
-},
-{
-    name:"뉴욕",
-    country:"미국",
-    description:"뉴욕은 다양한 문화와 활기찬 도시 분위기를 경험할 수 있는 미국의 대표적인 여행지입니다. 높은 빌딩과 화려한 거리, 세계적인 미술관과 공연장이 어우러져 독특한 매력을 선사합니다. 브로드웨이 공연을 관람하거나 유명한 랜드마크를 방문하고 다양한 나라의 음식을 즐기며 특별한 도시 여행을 계획할 수 있습니다.",
-    image:"https://images.unsplash.com/photo-1519501025264-65ba15a82390?w=1400",
-    lat:40.7128,
-    lng:-74.006,
-    attractions:[
-        {
-            name:"센트럴 파크",
-            image:"https://images.unsplash.com/photo-1534430480872-3498386e7856?w=900",
-            description:"맨해튼 중심부에 위치한 넓은 공원입니다. 산책과 피크닉을 즐기거나 도심 속 자연을 느끼며 여유로운 시간을 보낼 수 있습니다."
-        },
-        {
-            name:"자유의 여신상",
-            image:"https://images.unsplash.com/photo-1500375592092-40eb2168fd21?w=900",
-            description:"미국의 대표적인 상징물입니다. 페리를 이용해 주변을 방문하고 뉴욕 항구의 풍경을 감상할 수 있습니다."
-        },
-        {
-            name:"타임스 스퀘어",
-            image:"https://images.unsplash.com/photo-1538970272646-f61f30a2f9a0?w=900",
-            description:"화려한 전광판과 수많은 상점, 공연장으로 유명한 뉴욕의 번화가입니다. 밤에도 활기찬 도시 분위기를 경험할 수 있습니다."
-        }
-    ]
-}
-];
-
-// ==============================
 // 여행지 목록 및 검색
 // ==============================
 
-function renderDestinations(list = places) {
-    const container = document.getElementById("destinationResult");
-    if (!container) return;
+function renderDestinations(list=places){
+    const container=document.getElementById("destinationResult");
+    if(!container) return;
 
-    if (list.length === 0) {
-        container.innerHTML = '<div class="empty-message">검색 결과가 없습니다.</div>';
+    if(!list.length){
+        container.innerHTML='<div class="empty-message">검색 결과가 없습니다.</div>';
         return;
     }
 
-    container.innerHTML = list.map(p => `
+    container.innerHTML=list.map(p=>`
         <article class="travel-card">
             <img src="${escapeHTML(p.image)}" alt="${escapeHTML(p.name)}">
             <div class="travel-card-content">
-                <h3>${escapeHTML(p.name)}</h3>
-                <p>${escapeHTML(p.description)}</p>
-                <button class="btn btn-blue" onclick="openDestination('${p.name}')">자세히 보기</button>
+                <h3>${escapeHTML(p.country)} ${escapeHTML(p.name)}</h3>
+                <p>${escapeHTML(p.description.slice(0,85))}...</p>
+                <button class="btn btn-blue" onclick="openDestination('${escapeHTML(p.name)}')">자세히 보기</button>
             </div>
         </article>
     `).join("");
 }
 
-function searchDestinationPage() {
-    const keyword = document.getElementById("destinationSearch").value.trim();
-
-    renderDestinations(
-        places.filter(p =>
-            (p.name + p.country).toLowerCase().includes(keyword.toLowerCase())
-        )
-    );
+function renderHomeDestinations(){
+    const container=document.getElementById("homeDestinationCards");
+    container.innerHTML=places.map(p=>`
+        <article class="travel-card">
+            <img src="${escapeHTML(p.image)}" alt="${escapeHTML(p.name)}">
+            <div class="travel-card-content">
+                <h3>${escapeHTML(p.country)} ${escapeHTML(p.name)}</h3>
+                <p>${escapeHTML(p.description.slice(0,65))}...</p>
+                <button class="btn btn-blue" onclick="openDestination('${escapeHTML(p.name)}')">자세히 보기</button>
+            </div>
+        </article>
+    `).join("");
 }
 
-function searchDestination() {
-    const keyword = document.getElementById("homeSearch").value.trim();
+function searchDestinationPage(){
+    const keyword=document.getElementById("destinationSearch").value.trim().toLowerCase();
+    renderDestinations(places.filter(p=>(p.name+p.country).toLowerCase().includes(keyword)));
+}
 
-    if (!keyword) {
+function searchDestination(){
+    const keyword=document.getElementById("homeSearch").value.trim();
+    if(!keyword){
         alert("여행지를 입력해 주세요.");
         return;
     }
-
     showPage("destinations");
-    document.getElementById("destinationSearch").value = keyword;
+    document.getElementById("destinationSearch").value=keyword;
     searchDestinationPage();
 }
 
@@ -862,27 +782,24 @@ function searchDestination() {
 // 여행지 상세 페이지
 // ==============================
 
-function openDestination(name) {
-    const p = places.find(item => item.name === name);
-    if (!p) return;
+function openDestination(name){
+    const p=places.find(item=>item.name===name);
+    if(!p) return;
 
-    const attractionsHTML = p.attractions.map((a, index) => `
+    const attractionsHTML=p.attractions.map((a,index)=>`
         <article class="attraction-card">
             <img src="${escapeHTML(a.image)}" alt="${escapeHTML(a.name)}" loading="lazy">
             <div>
-                <span class="muted">추천 명소 ${index + 1}</span>
+                <span class="muted">추천 명소 ${index+1}</span>
                 <h3>${escapeHTML(a.name)}</h3>
                 <p>${escapeHTML(a.description)}</p>
             </div>
         </article>
     `).join("");
 
-    document.getElementById("destinationDetailContent").innerHTML = `
+    document.getElementById("destinationDetailContent").innerHTML=`
         <div class="destination-detail">
-
-            <img class="destination-hero"
-                 src="${escapeHTML(p.image)}"
-                 alt="${escapeHTML(p.name)} 대표 사진">
+            <img class="destination-hero" src="${escapeHTML(p.image)}" alt="${escapeHTML(p.name)} 대표 사진">
 
             <div class="destination-heading">
                 <h1>${escapeHTML(p.name)}</h1>
@@ -891,7 +808,6 @@ function openDestination(name) {
             </div>
 
             <div class="detail-columns">
-
                 <div>
                     <section class="detail-section">
                         <h2>여행지 소개</h2>
@@ -900,36 +816,27 @@ function openDestination(name) {
 
                     <section class="detail-section">
                         <h2>추천 관광 명소</h2>
-                        <div class="attraction-grid">
-                            ${attractionsHTML}
-                        </div>
+                        <div class="attraction-grid">${attractionsHTML}</div>
                     </section>
 
                     <section class="detail-section">
                         <h2>${escapeHTML(p.name)} 여행 후기 미리보기</h2>
                         <div id="destinationReviewPreview"></div>
-                        <button class="btn btn-outline"
-                                onclick="showPage('reviews')">
-                            전체 여행 후기 보기
-                        </button>
+                        <button class="btn btn-outline" onclick="showPage('reviews')">전체 여행 후기 보기</button>
                     </section>
                 </div>
 
                 <aside class="booking-card">
                     <h2>여행 예약</h2>
                     <p class="booking-caption">
-                        원하는 여행 날짜와 인원을 선택해 예약을 진행해 보세요.
-                        본 예약은 과제 시연용이며 실제 결제는 이루어지지 않습니다.
+                        원하는 여행 날짜와 인원을 선택해 예약을 신청해 보세요.
+                        본 예약 기능은 과제 시연용이며 실제 결제나 여행사 예약은 진행되지 않습니다.
                     </p>
 
-                    <form onsubmit="reserveTrip(event, '${escapeHTML(p.name)}')">
-
+                    <form onsubmit="reserveTrip(event,'${escapeHTML(p.name)}')">
                         <div class="form-group">
                             <label for="bookingDate">여행 날짜</label>
-                            <input id="bookingDate"
-                                   type="date"
-                                   required
-                                   min="${new Date().toISOString().slice(0,10)}">
+                            <input id="bookingDate" type="date" required min="${localToday()}">
                         </div>
 
                         <div class="form-group">
@@ -946,38 +853,25 @@ function openDestination(name) {
 
                         <div class="form-group">
                             <label for="bookingName">예약자 이름</label>
-                            <input id="bookingName"
-                                   type="text"
-                                   required
-                                   maxlength="30"
-                                   placeholder="예약자 이름">
+                            <input id="bookingName" type="text" required maxlength="30" placeholder="예약자 이름">
                         </div>
 
                         <div class="form-group">
                             <label for="bookingEmail">예약자 이메일</label>
-                            <input id="bookingEmail"
-                                   type="email"
-                                   required
-                                   maxlength="100"
-                                   placeholder="example@email.com">
+                            <input id="bookingEmail" type="email" required maxlength="100" placeholder="example@email.com">
                         </div>
 
-                        <button class="full-btn" type="submit">
-                            예약하기
-                        </button>
-
+                        <button class="full-btn" type="submit">예약하기</button>
                     </form>
                 </aside>
-
             </div>
         </div>
     `;
 
-    const currentUser = getCurrentUser();
-
-    if (currentUser) {
-        document.getElementById("bookingName").value = currentUser.name || "";
-        document.getElementById("bookingEmail").value = currentUser.email || "";
+    const user=getCurrentUser();
+    if(user){
+        document.getElementById("bookingName").value=user.name||"";
+        document.getElementById("bookingEmail").value=user.email||"";
     }
 
     renderDestinationReviews(p.name);
@@ -985,94 +879,75 @@ function openDestination(name) {
 }
 
 // ==============================
-// 여행 후기 미리보기
+// 여행지별 후기 미리보기
 // ==============================
 
-function renderDestinationReviews(placeName) {
-    const container = document.getElementById("destinationReviewPreview");
-    if (!container) return;
+function renderDestinationReviews(placeName){
+    const container=document.getElementById("destinationReviewPreview");
+    if(!container) return;
 
-    const matched = getReviews().filter(r =>
-        String(r.place || "").toLowerCase().includes(placeName.toLowerCase())
+    const matched=getReviews().filter(r=>
+        String(r.place||"").toLowerCase().includes(placeName.toLowerCase())
     );
 
-    if (!matched.length) {
-        container.innerHTML = `
+    if(!matched.length){
+        container.innerHTML=`
             <div class="review-preview-empty">
-                아직 ${escapeHTML(placeName)} 여행 후기가 없습니다.
-                <br>첫 번째 여행 후기를 작성해 보세요!
-            </div>
-        `;
+                아직 ${escapeHTML(placeName)} 여행 후기가 없습니다.<br>
+                첫 번째 여행 후기를 작성해 보세요!
+            </div>`;
         return;
     }
 
-    container.innerHTML = matched.slice(0, 3).map(r => `
+    container.innerHTML=matched.slice(0,3).map(r=>{
+        const rating=Math.max(0,Math.min(5,Number(r.rating)||0));
+        return `
         <article class="review-preview-card">
             <div class="review-preview-meta">
-                ${escapeHTML(r.author || "익명")} ·
-                ${new Date(r.date).toLocaleDateString("ko-KR")}
+                ${escapeHTML(r.author||"익명")} · ${new Date(r.date).toLocaleDateString("ko-KR")}
             </div>
-
-            <div class="star-rating">
-                ${"★".repeat(Math.max(0, Math.min(5, Number(r.rating) || 0)))}
-                ${"☆".repeat(5-Math.max(0, Math.min(5, Number(r.rating) || 0)))}
-            </div>
-
-            <h3>${escapeHTML(r.title || "제목 없음")}</h3>
-
-            <p>
-                ${escapeHTML(String(r.content || "").slice(0,130))}
-                ${String(r.content || "").length > 130 ? "…" : ""}
-            </p>
-        </article>
-    `).join("");
+            <div class="star-rating">${"★".repeat(rating)}${"☆".repeat(5-rating)}</div>
+            <h3>${escapeHTML(r.title||"제목 없음")}</h3>
+            <p>${escapeHTML(String(r.content||"").slice(0,130))}${String(r.content||"").length>130?"…":""}</p>
+        </article>`;
+    }).join("");
 }
 
 // ==============================
-// 여행 예약 관리
-// 과제 시연용 localStorage
+// 여행 예약 기능
 // ==============================
 
-function getBookings() {
-    try {
-        const bookings = JSON.parse(localStorage.getItem("travelBookings") || "[]");
-        return Array.isArray(bookings) ? bookings : [];
-    } catch (error) {
-        return [];
-    }
+function getBookings(){
+    return safeRead("travelBookings",[]);
 }
 
-function reserveTrip(event, placeName) {
+function reserveTrip(event,placeName){
     event.preventDefault();
 
-    const user = getCurrentUser();
-
-    if (!user) {
+    const user=getCurrentUser();
+    if(!user){
         alert("예약하려면 먼저 로그인해 주세요.");
         showPage("login");
         return;
     }
 
-    const date = document.getElementById("bookingDate").value;
-    const people = Number(document.getElementById("bookingPeople").value);
-    const name = document.getElementById("bookingName").value.trim();
-    const email = document.getElementById("bookingEmail").value.trim().toLowerCase();
+    const date=document.getElementById("bookingDate").value;
+    const people=Number(document.getElementById("bookingPeople").value);
+    const name=document.getElementById("bookingName").value.trim();
+    const email=document.getElementById("bookingEmail").value.trim().toLowerCase();
 
-    if (!date || !name || !email ||
-        !Number.isInteger(people) || people < 1 || people > 6) {
+    if(!date || !name || !email || !Number.isInteger(people) || people<1 || people>6){
         alert("예약 정보를 정확하게 입력해 주세요.");
         return;
     }
 
-    if (date < new Date().toISOString().slice(0,10)) {
+    if(date<localToday()){
         alert("오늘 이전 날짜는 예약할 수 없습니다.");
         return;
     }
 
-    const bookings = getBookings();
-
-    const booking = {
-        id:"TJ" + Date.now().toString(),
+    const booking={
+        id:"TJ"+Date.now(),
         email:user.email,
         place:placeName,
         date,
@@ -1083,54 +958,46 @@ function reserveTrip(event, placeName) {
         status:"예약 신청"
     };
 
+    const bookings=getBookings();
     bookings.unshift(booking);
 
-    try {
-        localStorage.setItem("travelBookings", JSON.stringify(bookings));
-    } catch (error) {
+    try{
+        localStorage.setItem("travelBookings",JSON.stringify(bookings));
+    }catch(error){
         alert("예약 정보를 저장하지 못했습니다. 브라우저 저장 공간을 확인해 주세요.");
         return;
     }
 
     alert(
-        `${placeName} 여행 예약 신청이 완료되었습니다!\n` +
-        `예약 번호: ${booking.id}\n` +
+        placeName+" 여행 예약 신청이 완료되었습니다!\n"+
+        "예약 번호: "+booking.id+"\n"+
         "마이페이지에서 예약 내역을 확인할 수 있습니다."
     );
 
     showPage("mypage");
 }
 
-// ==============================
-// 마이페이지 예약 내역
-// ==============================
+function renderMyBookings(){
+    const container=document.getElementById("myBookings");
+    if(!container) return;
 
-function renderMyBookings() {
-    const container = document.getElementById("myBookings");
-    if (!container) return;
-
-    const user = getCurrentUser();
-
-    if (!user) {
-        container.innerHTML = '<div class="empty-message">예약 내역을 확인하려면 로그인해 주세요.</div>';
+    const user=getCurrentUser();
+    if(!user){
+        container.innerHTML='<div class="empty-message">예약 내역을 확인하려면 로그인해 주세요.</div>';
         return;
     }
 
-    const bookings = getBookings().filter(b => b.email === user.email);
+    const bookings=getBookings().filter(b=>b.email===user.email);
 
-    if (!bookings.length) {
-        container.innerHTML = '<div class="empty-message">아직 예약한 여행이 없습니다.</div>';
+    if(!bookings.length){
+        container.innerHTML='<div class="empty-message">아직 예약한 여행이 없습니다.</div>';
         return;
     }
 
-    container.innerHTML = bookings.map(b => `
+    container.innerHTML=bookings.map(b=>`
         <article class="booking-item">
-            <span class="booking-status">
-                ${escapeHTML(b.status || "예약 신청")}
-            </span>
-
+            <span class="booking-status">${escapeHTML(b.status||"예약 신청")}</span>
             <h4>${escapeHTML(b.place)} 여행</h4>
-
             <p>
                 예약 번호: ${escapeHTML(b.id)}<br>
                 여행 날짜: ${escapeHTML(b.date)}<br>
@@ -1138,38 +1005,28 @@ function renderMyBookings() {
                 예약자: ${escapeHTML(b.name)}<br>
                 이메일: ${escapeHTML(b.contact)}
             </p>
-
-            <button class="cancel-booking"
-                    onclick="cancelBooking('${escapeHTML(b.id)}')">
-                예약 취소
-            </button>
+            <button class="cancel-booking" onclick="cancelBooking('${escapeHTML(b.id)}')">예약 취소</button>
         </article>
     `).join("");
 }
 
-function cancelBooking(id) {
-    const user = getCurrentUser();
-    if (!user) return;
+function cancelBooking(id){
+    const user=getCurrentUser();
+    if(!user) return;
 
-    if (!confirm("이 예약을 취소하시겠습니까?")) return;
+    if(!confirm("이 예약을 취소하시겠습니까?")) return;
 
-    const bookings = getBookings();
-    const target = bookings.find(b =>
-        b.id === id && b.email === user.email
-    );
+    const bookings=getBookings();
+    const target=bookings.find(b=>b.id===id && b.email===user.email);
 
-    if (!target) {
+    if(!target){
         alert("예약 정보를 찾을 수 없습니다.");
         return;
     }
 
     localStorage.setItem(
         "travelBookings",
-        JSON.stringify(
-            bookings.filter(b =>
-                !(b.id === id && b.email === user.email)
-            )
-        )
+        JSON.stringify(bookings.filter(b=>!(b.id===id && b.email===user.email)))
     );
 
     renderMyBookings();
@@ -1180,20 +1037,19 @@ function cancelBooking(id) {
 // 지도
 // ==============================
 
-let map = null;
+let map=null;
 
-function initializeMap() {
-    const mapElement = document.getElementById("map");
+function initializeMap(){
+    const mapElement=document.getElementById("map");
+    if(!mapElement || !window.L || map) return;
 
-    if (!mapElement || !window.L || map) return;
+    map=L.map("map").setView([30,20],2);
 
-    map = L.map("map").setView([30,20],2);
-
-    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{
         attribution:"&copy; OpenStreetMap"
     }).addTo(map);
 
-    places.forEach(p => {
+    places.forEach(p=>{
         L.marker([p.lat,p.lng])
             .addTo(map)
             .bindPopup(`<b>${escapeHTML(p.name)}</b>`);
@@ -1201,30 +1057,17 @@ function initializeMap() {
 }
 
 // ==============================
-// HTML 보안 처리
-// ==============================
-
-function escapeHTML(value) {
-    return String(value).replace(/[&<>"']/g, char => ({
-        "&":"&amp;",
-        "<":"&lt;",
-        ">":"&gt;",
-        '"':"&quot;",
-        "'":"&#39;"
-    })[char]);
-}
-
-// ==============================
 // 처음 실행
 // ==============================
 
-window.addEventListener("DOMContentLoaded", () => {
+window.addEventListener("DOMContentLoaded",()=>{
     updateHeader();
     renderReviews();
     renderDestinations();
+    renderHomeDestinations();
     initializeMap();
 });
-
 </script>
+
 </body>
 </html>
